@@ -1,0 +1,9 @@
+{
+  "name": "ara-701-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"run": "tsx src/index.ts"},
+  "dependencies": {"playwright": "^1.58.0"},
+  "devDependencies": {"tsx": "^4.21.0", "typescript": "^5.9.3", "@types/node": "^24.10.0"}
+}
