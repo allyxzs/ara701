@@ -152,8 +152,12 @@ def create_audit(req: AuditRequest):
 def list_audits():
     with LOCK: return list(JOBS.values())[::-1]
 
+def valid_run_id(run_id: str) -> bool:
+    return bool(re.fullmatch(r'[0-9a-f]{12}', run_id))
+
 @app.get('/api/audits/{run_id}')
 def get_audit(run_id: str):
+    if not valid_run_id(run_id): raise HTTPException(404,'Auditoria não encontrada nesta sessão.')
     with LOCK: job=JOBS.get(run_id)
     if not job: raise HTTPException(404,'Auditoria não encontrada nesta sessão.')
     report=RUNS/run_id/'report.json'
@@ -161,6 +165,7 @@ def get_audit(run_id: str):
 
 @app.get('/api/audits/{run_id}/report')
 def download_report(run_id: str):
+    if not valid_run_id(run_id): raise HTTPException(404,'Relatório ainda não está pronto.')
     path=RUNS/run_id/'report.html'
     if not path.exists(): raise HTTPException(404,'Relatório ainda não está pronto.')
     return FileResponse(path,filename=f'ara-701-{run_id}-report.html')
