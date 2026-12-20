@@ -49,7 +49,7 @@ class RequestLimitTests(unittest.TestCase):
         self.assertIn("Informe o repositório GitHub para a issue", SOURCE)
 
     def test_github_token_comes_from_environment_only(self):
-        self.assertIn("os.environ.get('GITHUB_TOKEN','')", SOURCE)
+        self.assertIn("os.getenv('GITHUB_TOKEN','')", SOURCE)
         self.assertIn(r"re.fullmatch(r'[\w.-]+/[\w.-]+',repo)", SOURCE)
 
 
